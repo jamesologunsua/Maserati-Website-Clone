@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizontal Image Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin: 0 auto 40px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .gallery-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .gallery-item {
+            flex: 0 0 100vw;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .gallery-image {
+            width: 80vw;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item.prev .gallery-image,
+        .gallery-item.next .gallery-image {
+            width: 10vw;
+            opacity: 0.7;
+            filter: brightness(0.7);
+        }
+
+        .gallery-item.prev .gallery-image {
+            margin-left: auto;
+            margin-right: 5vw;
+        }
+
+        .gallery-item.next .gallery-image {
+            margin-right: auto;
+            margin-left: 5vw;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev-btn {
+            left: 20px;
+        }
+
+        .next-btn {
+            right: 20px;
+        }
+
+        .image-counter {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .instructions {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-container {
+                height: 300px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Horizontal Image Gallery</h1>
+        <p class="subtitle">Click the arrows or dots to navigate through the images</p>
+        
+        <div class="gallery-container">
+            <div class="gallery-track">
+                <div class="galleryItem">
+                    <img src="assects/img/car3.webp" alt="" class="gallery-image">
+                </div>
+                <div class="galleryItem">
+                    <img src="assects/img/car4.webp" alt="" class="gallery-image">>
+                </div>
+                <div class="galleryItem">
+                    <img src="assects/img/car5.webp" alt="" class="gallery-image">>
+                </div>
+                <div class="galleryItem">
+                    <img src="assects/img/car6.webp" alt="" class="gallery-image">>
+                </div>
+                <div class="galleryItem">
+                    <img src="assects/img/car4.webp" alt="" class="gallery-image">>
+                </div>
+            </div>
+            
+            <button class="nav-btn prev-btn">&#10094;</button>
+            <button class="nav-btn next-btn">&#10095;</button>
+        </div>
+        
+        <div class="image-counter">
+            <span id="current-image">1</span> / <span id="total-images">5</span>
+        </div>
+        
+        <div class="dots">
+            <!-- Dots will be inserted by JavaScript -->
+        </div>
+        
+        <div class="instructions">
+            <p>The center image is displayed at 80% of the viewport width, while the adjacent images are shown at 10% width on each side.</p>
+            <p>Click the navigation buttons or dots to move through the gallery.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample image URLs (replace with your own images)
+            const images = [
+                'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+                'https://images.unsplash.com/photo-1464822759844-2c5e521fee89?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+                'https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+                'https://images.unsplash.com/photo-1433086966358-54859d0ed716?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+                'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+            ];
+
+            const galleryTrack = document.querySelector('.gallery-track');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            const currentImageSpan = document.getElementById('current-image');
+            const totalImagesSpan = document.getElementById('total-images');
+            const dotsContainer = document.querySelector('.dots');
+
+            let currentIndex = 0;
+            const totalImages = images.length;
+            totalImagesSpan.textContent = totalImages;
+
+            // Create gallery items
+            images.forEach((imageUrl, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                
+                if (index === 0) {
+                    galleryItem.classList.add('prev');
+                } else if (index === 1) {
+                    galleryItem.classList.add('active');
+                } else if (index === 2) {
+                    galleryItem.classList.add('next');
+                }
+                
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                img.alt = `Image ${index + 1}`;
+                img.className = 'gallery-image';
+                
+                galleryItem.appendChild(img);
+                galleryTrack.appendChild(galleryItem);
+            });
+
+            // Create dots
+            for (let i = 0; i < totalImages; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (i === 1) dot.classList.add('active');
+                dot.addEventListener('click', () => goToImage(i));
+                dotsContainer.appendChild(dot);
+            }
+
+            // Update gallery position
+            function updateGallery() {
+                const trackWidth = 100 * totalImages;
+                galleryTrack.style.width = `${trackWidth}vw`;
+                
+                // Update classes for positioning
+                document.querySelectorAll('.gallery-item').forEach((item, index) => {
+                    item.className = 'gallery-item';
+                    
+                    if (index === currentIndex - 1) {
+                        item.classList.add('prev');
+                    } else if (index === currentIndex) {
+                        item.classList.add('active');
+                    } else if (index === currentIndex + 1) {
+                        item.classList.add('next');
+                    }
+                });
+                
+                // Update counter
+                currentImageSpan.textContent = currentIndex + 1;
+                
+                // Update dots
+                document.querySelectorAll('.dot').forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentIndex);
+                });
+                
+                // Update track position
+                galleryTrack.style.transform = translateX(`-${currentIndex * 100}vw`);
+            }
+
+            // Navigate to specific image
+            function goToImage(index) {
+                currentIndex = index;
+                updateGallery();
+            }
+
+            // Next image
+            function nextImage() {
+                currentIndex = (currentIndex + 1) % totalImages;
+                updateGallery();
+            }
+
+            // Previous image
+            function prevImage() {
+                currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+                updateGallery();
+            }
+
+            // Event listeners
+            prevBtn.addEventListener('click', prevImage);
+            nextBtn.addEventListener('click', nextImage);
+
+            // Initialize gallery
+            updateGallery();
+        });
+    </script>
+</body>
+</html>

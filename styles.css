@@ -1,0 +1,401 @@
+:root {
+  --navy: #002C5F;
+  --navy-dark: #0A0A0A;
+  --yellow: #F4C542;
+  --color-red: #E21A22;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --font-family: 'Montserrat', sans-serif;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  color: white;
+  width: 100vw;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+/* BUTTONS */
+.btn {
+  background-color: var(--color-red);
+  color: var(--color-white);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* img {
+  width: 200px;
+  height: 200px;
+}
+ */
+
+/* NAVBAR */
+#main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 18px 35px;
+  z-index: 999;
+  transition: all 0.3s ease;
+  backdrop-filter: none;
+  background: transparent;
+}
+
+#main-header.scrolled {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+#main-header.hide {transform: translateY(-100%);}
+#main-header.show {transform: translateY(0);}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+nav ul {
+  list-style: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav-left {
+  
+  display: flex;
+  gap: 25px;
+  flex: 1;
+}
+
+.nav-right {
+  display: flex;
+  gap: 60px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.mobile-logo, .menu-bottom {
+  display: none;
+}
+
+.masarati-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.masarati-logo img {
+  width: 90px;
+  height: 50px;
+}
+
+.nav-right button {
+  padding: 12px 30px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  border-radius: 0;
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  color: black;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid white;
+}
+
+.navbar-toggle {
+  display: none;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+}
+
+.hero-text {
+  position: absolute;
+  top: 40%;
+  left: 130px;
+}
+
+.hero-text h1 {
+  font-size: 70px;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-text .subtitle {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.play-movie {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  width: 100%;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.play-movie p {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid white;
+}
+
+.play-pause-btn {
+  background-color: white;
+  border-radius: 50%;
+  padding: 12px 14px;
+}
+
+.play-pause-btn i {
+  color: black;
+  font-size: 0.7rem;
+}
+
+/* SECTION TWO */
+.section-two {
+  background: white;
+  height: 170vh;
+}
+
+.page-info {
+  height: 70vh;
+  color: black;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+.page-info .title {
+  font-size: 4.5rem;
+  padding-bottom: 1rem;
+}
+
+.page-info .subtitle {
+  font-weight: 300;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+}
+
+/* GALLERY */
+.gallery-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  padding: 40px 0;
+  overflow: hidden;
+}
+
+.gallery {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  overflow: hidden;
+  scroll-behavior: auto;
+  position: relative;
+  /* padding: 0 10vw; */
+}
+
+.gallery-item {
+  flex: 0 0 90vw;
+  width: 100vw;
+  height: 680px;
+  overflow: hidden;
+  transition: .4s ease;
+  transition: transform .5s ease; 
+  scroll-snap-align: center;
+  pointer-events: none;
+
+  scroll-behavior: auto;
+}
+
+.gallery::-webkit-scrollbar { height: 8px; }
+.gallery::-webkit-scrollbar-track { background: transparent; }
+.gallery::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 20px; }
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-item.active {
+  transform: scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  z-index: 30;
+  opacity: 0.9;
+  transition: .3s ease;
+}
+
+.gallery-arrow-left {
+  left: 40px;
+}
+
+.gallery-arrow-right {
+  right: 40px;
+}
+
+/* --- Section Three --- */
+.section-three {
+  background: black;
+  height: 270vh;
+}
+.section-three .container {
+  height: 170vh;
+  border: 2px solid red;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: 10rem 40px;
+}
+
+.first-content .subtitle {
+  line-height: 1.5rem;
+  font-size: 0.8rem;
+  padding-top: 20px;
+}
+
+.first-content .title, .second-content .title {
+  font-size: 5.2rem;
+}
+
+.first-content .title span, .subtitle span, .second-content .title span {
+  display: block;
+}
+
+
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-right, .masarati-logo {
+    display: none;
+  }
+
+  .mobile-logo {
+    display: block;
+  }
+
+  .mobile-logo img {
+    width: 150px;
+    height: 40px;
+  }
+
+  .navbar-toggle {
+    display: block;
+  }
+
+  .mobile-menu{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background-color: rgb(131, 49, 49);
+    color: #000000;
+    overflow-y: auto;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+}
+
+.mobile-menu.active {
+  display: block;
+}
+
+.nav-left {
+  flex-direction: column;
+  gap: 20px;
+}
+
+  .hero-text {
+    left: 20px;
+    top: 20%;
+  }
+
+  .hero-text h1 {
+    font-size: 40px;
+  }
+
+  .page-info .title {
+    font-size: 2.8rem;
+  }
+
+  /* --- Section Three --- */
+  .section-three .container {
+    height: 100vh;
+    padding: 5rem 40px;
+    border: 2px solid red;
+  }
+
+  .second-content .title {
+    padding-bottom: 5rem;
+  }
+
+  .first-content .title span, .subtitle span, .second-content .title span {
+    display: inline;
+  }
+
+  .first-content .title, .second-content .title {
+    font-size: 2rem;
+  } 
+}

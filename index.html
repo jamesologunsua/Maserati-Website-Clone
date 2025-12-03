@@ -14,84 +14,67 @@
 
 <body>
   <!-- NAVBAR -->
-  <header class="navbar" id="main-header">
-    <nav>
-      <div class="mobile-logo logo">
-        <img src="assects/img/maserati-logo1.png" alt="Maserati-Logo">
+  <header id="siteHeader" class="top show">
+    <div class="nav-inner container">
+      <div class="nav-left">
+        <a href="#">Models</a>
+        <a href="#">Brand</a>
+        <a href="#">Quick Find</a>
       </div>
 
-      <div class="mobile-menu">
-        <div class="navbar-toggle-close">
-          <i class="fas fa-close"></i>
-        </div>
-        <ul class="nav-left">
-          <li><a href="">Models</a></li>
-          <li><a href="">Brand</a></li>
-          <li><a href="">Quick Find</a></li>
-        </ul>
-
-        <div class="menu-bottom">
-          <div class="build-price">
-            <p> BUILD AND PRICE</p>
-            <div class="arrow">❯</div>
-          </div>
-          <div class="zip-code">
-            <p> Enter your zip code</p>
-          </div>
-          <div class="build-your-own">
-            <p> BUILD YOUR OWN</p>
-            <div class="arrow">❯</div>
-          </div>
-          <div class="test-drive">
-            <p>TEST DRIVE</p>
-            <div class="arrow">❯</div>
-          </div>
-          <div class="quote">
-            <p>QUOTE</p>
-            <div class="arrow">❯</div>
-          </div>
-          <div class="dealer-locator">
-            <p>DEALER LOCATOR</p>
-            <div class="arrow">❯</div>
-          </div>
-        </div>
-        
+      <div class="brand">
+        <img src="assects/img/meserati-white-logo.png" alt="maserati">
       </div>
 
-      <div class="masarati-logo logo">
-        <img src="assects/img/meserati-white-logo.png" alt="Maserati-logo">
+      <div class="nav-right">
+        <button class="btn btn-outline">GET IN TOUCH</button>
+        <button class="btn btn-yellow">BUILD YOUR OWN</button>
       </div>
 
-      <ul class="nav-right">
-        <li><button class="btn btn-outline">GET IN TOUCH</button></li>
-        <li><button class="btn btn-yellow">BUILD YOUR OWN</button></li>
-      </ul>
-
-      <div class="navbar-toggle" id="navbarToggle">
-        <i class="fas fa-bars"></i>
-      </div>
-    </nav>
+      <button class="hamburger" id="hamburger" aria-label="open menu"><i class="fa fa-bars"></i></button>
+    </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline>
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button class="mobile-close" id="mobileClose">
+      <i class="fa fa-close"></i>
+    </button>
+
+    <div style="margin-top:40px">
+      <img src="assects/img/maserati-logo1.png" alt="logo" style="height:48px">
+    </div>
+    
+    <nav class="mobile-list">
+      <a href="#">Models</a>
+      <a href="#">Brand</a>
+      <a href="#">Build and Price</a>
+      <a href="#">Dealer Locator</a>
+      <a href="#">Test Drive</a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline>
       <source src="assects/videos/maserati-video.mp4" type="video/mp4">
     </video>
 
-    <div class="hero-text">
-      <h1>MECCANICA LIRICA</h1>
-      <p class="subtitle">
+    <div class="overlay"></div>
+
+    <div class="hero-content container">
+      <h1 class="hero-title">MECCANICA LIRICA</h1>
+      <p class="hero-sub">
         —— TWO SYMPHONIC CREATIONS FOR THE<br>
-        GRANTURISMO AND GRANCABRIO,<br>
-        ORCHESTRATED BY MASERATI FUORISERIE
+        GRANTURISMO AND GRANCABRIO,
+        <br>ORCHESTRATED BY MASERATI FUORISERIE
       </p>
     </div>
 
-    <div class="play-movie">
+    <div class="hero-play">
       <p>PLAY THE MOVIE</p>
-      <button class="btn play-pause-btn">
-        <i class="fa fa-pause"></i>
+      <button class="play-pause" id="playPauseBtn" aria-pressed="false">
+        <i id="playPauseIcon" class="fa fa-pause"></i>
       </button>
     </div>
   </section>
@@ -99,130 +82,112 @@
   <!-- SECTION TWO -->
   <section class="section-two">
     <div class="container">
-
       <div class="page-info">
-        <p class="title">THE VOICE OF GRAND TOURING</p>
-        <p class="subtitle">
-          SOUND. IT IS OUR SIGNATURE, COMPOSED WITH PASSION IN MODENA, ITALY.<br>
-          IT IS THE BELIEF THAT A MACHINE CAN BE CRAFTED WITH THE SAME EMOTION AS AN INSTRUMENT OF SOUL-STIRRING RESONANCE.<br>
-          NOW, AS OUR GRAND TOURERS MAKE THEIR TRIUMPHANT RETURN HOME, WE HONOR THIS CITY'S DUAL LEGACY <br> OF EXCELLENCE.
-          THIS IS THE SPIRIT THAT GIVES VOICE TO TWO BREATHTAKING MASERATI FUORISERIE CREATIONS.
-        </p>
+        <h2 class="title">THE VOICE OF GRAND TOURING</h2>
+        <p class="subtitle">SOUND. IT IS OUR SIGNATURE, COMPOSED WITH PASSION IN MODENA, ITALY. IT IS THE BELIEF THAT A MACHINE CAN BE CRAFTED WITH THE SAME EMOTION AS AN INSTRUMENT OF SOUL-STIRRING RESONANCE. NOW, AS OUR GRAND TOURERS MAKE THEIR TRIUMPHANT RETURN HOME, WE HONOR THIS CITY'S DUAL LEGACY OF EXCELLENCE.</p>
       </div>
 
-      <!-- IMAGE GALLERY -->
-      <div class="gallery-container">
-
-        <button class="gallery-arrow gallery-arrow-left" id="prev-btn">❮</button>
-
+      <!-- GALLERY -->
+      <div class="gallery-wrap">
+        <button class="gallery-arrow left" id="gPrev">❮</button>
         <div class="gallery" id="gallery">
-          <div class="gallery-item" data-index="0">
-            <img src="assects/img/car6.webp">
-          </div>
-          <div class="gallery-item" data-index="1">
-            <img src="assects/img/car3.webp">
-          </div>
-          <div class="gallery-item" data-index="2">
-            <img src="assects/img/car4.webp">
-          </div>
-          <div class="gallery-item" data-index="3">
-            <img src="assects/img/car5.webp">
-          </div>
+          <div class="gallery-item" data-index="0"><img src="assects/img/car6.webp" alt="car"></div>
+          <div class="gallery-item" data-index="1"><img src="assects/img/car3.webp" alt="car"></div>
+          <div class="gallery-item" data-index="2"><img src="assects/img/car4.webp" alt="car"></div>
+          <div class="gallery-item" data-index="3"><img src="assects/img/car5.webp" alt="car"></div>
         </div>
-
-        <button class="gallery-arrow gallery-arrow-right" id="next-btn">❯</button>
-
+        <button class="gallery-arrow right" id="gNext">❯</button>
       </div>
+
     </div>
   </section>
 
+  <!-- SECTION THREE -->
   <section class="section-three">
-    <div class="container">
-      <div class="first-content">
-        <p class="title">
-          <span>MECCANICA</span>
-          <span>LIRICA BY</span>
-          <span>MASERATI</span> 
-        </p>
-        <p class="subtitle">
-          <span>TWO INTERPRETATIONS OF A SINGLE MASTERPIECE, EACH A STAGE FOR A NEW PERFORMANCE. THE</span>
-          <span>GRANTURISMO MECCANICA LIRICA ONE-OFF, AN INTIMATE CONCERT HALL ON WHEELS, CLOAKED IN THE DEEP</span>
-          <span>CRIMSON OF THE THEATER, ROSSO VELLUTO. THE GRANCABRIO MECCANICA LIRICA ONE-OFF, AN OPEN-AIR</span>
-          <span>ARIA GILDED IN THE GOLDEN LIGHT OF THE STAGE, SURPRISES IN ORO LIRICO. BOTH BORN OF THE SAME SOUL,</span>
-          <span>YET EACH WITH ITS OWN DISTINCT VOICE.</span>
-        </p>
-      </div>
-
-      <div class="second-content">
-        <p class="title">
-          <span>GRANTURISMO</span>
-          <span>MECCANICA</span>
-          <span>LIRICA</span>
-        </p>
-      </div>
-    </div>
-
-    <div class="slideshow-section">
-      <div class="slides">
-        <div class="slide">
-          <img src="assects/img/car-interior1.jpg">
-        <div class="description">
-          <h1 class="title">THE VALVET CURTAIN</h1>
-          <p class="subtitle">
-            CLOAKED IN ROSSO, A CUSTOM, NEW, MULTI-LAYER MASERATI
-            FUORISERIE PAINT, IT EVOKES THE DEEP CRIMSON OF THE OPERA HOUSE'S VELVET
-            SEATS. A TRIBUTE TO OUR CITY'S STAGE AND THE HISTORIC RED OF OUR GRAND
-            TOURERS.
-          </p>
+    <div class="slideshow container">
+      <div class="slides" id="slides">
+        <div class="slide active" data-i="0">
+          <img src="assects/img/car-interior1.jpg" alt="interior">
+          <div class="description"><h3 class="title">THE VALVET CURTAIN</h3><p class="subtitle">CLOAKED IN ROSSO... A TRIBUTE TO OUR CITY'S STAGE AND THE HISTORIC RED OF OUR GRAND TOURERS.</p></div>
         </div>
+        <div class="slide" data-i="1">
+          <img src="assects/img/car-interior2.jpg" alt="interior">
+          <div class="description"><h3 class="title">THE VALVET CURTAIN — 2</h3><p class="subtitle">SECOND SLIDE</p></div>
         </div>
-        <div class="slide">
-          <img src="assects/img/car-interior1.jpg">
-        <div class="description">
-          <h1 class="title">THE VALVET CURTAIN</h1>
-          <p class="subtitle">
-            CLOAKED IN ROSSO, A CUSTOM, NEW, MULTI-LAYER MASERATI
-            FUORISERIE PAINT, IT EVOKES THE DEEP CRIMSON OF THE OPERA HOUSE'S VELVET
-            SEATS. A TRIBUTE TO OUR CITY'S STAGE AND THE HISTORIC RED OF OUR GRAND
-            TOURERS.
-          </p>
+        <div class="slide" data-i="2">
+          <img src="assects/img/car-interior3.jpg" alt="interior">
+          <div class="description"><h3 class="title">THE VALVET CURTAIN — 3</h3><p class="subtitle">THIRD SLIDE</p></div>
         </div>
-        </div>
-        <div class="slide">
-          <img src="assects/img/car-interior1.jpg">
-        <div class="description">
-          <h1 class="title">THE VALVET CURTAIN</h1>
-          <p class="subtitle">
-            CLOAKED IN ROSSO, A CUSTOM, NEW, MULTI-LAYER MASERATI
-            FUORISERIE PAINT, IT EVOKES THE DEEP CRIMSON OF THE OPERA HOUSE'S VELVET
-            SEATS. A TRIBUTE TO OUR CITY'S STAGE AND THE HISTORIC RED OF OUR GRAND
-            TOURERS.
-          </p>
-        </div>
-        </div>
-        <div class="slide">
-          <img src="assects/img/car-interior1.jpg">
-        <div class="description">
-          <h1 class="title">THE VALVET CURTAIN</h1>
-          <p class="subtitle">
-            CLOAKED IN ROSSO, A CUSTOM, NEW, MULTI-LAYER MASERATI
-            FUORISERIE PAINT, IT EVOKES THE DEEP CRIMSON OF THE OPERA HOUSE'S VELVET
-            SEATS. A TRIBUTE TO OUR CITY'S STAGE AND THE HISTORIC RED OF OUR GRAND
-            TOURERS.
-          </p>
-        </div>
+        <div class="slide" data-i="3">
+          <img src="assects/img/car-interior1.jpg" alt="interior">
+          <div class="description"><h3 class="title">THE VALVET CURTAIN — 4</h3><p class="subtitle">FOURTH SLIDE</p></div>
         </div>
       </div>
 
       <div class="controls">
-        <div class="progress"></div>
+        <div class="progress" aria-hidden="true"><div class="bar" id="progressBar"></div></div>
         <div class="prev-next-btn">
-          <button id="prevBtn" class="arrow">❮</button>
-          <button id="nextBtn" class="arrow">❯</button>
+          <button id="prevSlide" class="arrow">❮</button>
+          <button id="nextSlide" class="arrow">❯</button>
         </div>
       </div>
-    </div> 
+
+    </div>
   </section>
+
+
+  <section class="section-four">
+    <div class="features container">
+      <div class="feature-card">
+        <h4>CRAFTED IN MODENA</h4>
+        <p>Each Maserati Fuoriserie creation is hand-crafted in Modena — combining century-old techniques and modern materials to create a car as much an instrument as a vehicle.</p>
+      </div>
+      <div class="feature-card">
+        <h4>PERSONALIZATION</h4>
+        <p>From exclusive paints like Rosso Velluto to bespoke interiors, our personalization program makes each car a unique one-off.</p>
+      </div>
+      <div class="feature-card">
+        <h4>ICONIC SOUND</h4>
+        <p>The Maserati engine note is a signature — tuned for resonance and emotion, delivering a symphony that defines the driving experience.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="full-bleed"><img src="assects/img/maserati-wide-1.jpg" alt="wide"></div>
+      <div class="full-bleed"><img src="assects/img/maserati-wide-2.jpg" alt="wide"></div>
+    </div>
+
+    <div class="cta-strip">
+      <h3>READY TO EXPERIENCE A ONE-OFF MASERATI?</h3>
+      <button class="cta-btn">CONTACT YOUR DEALER</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <strong>MASERATI</strong>
+        <p style="margin-top:12px;color:#888;font-size:14px">Experience, design and motorsport heritage — all in a single brand.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Explore</strong>
+        <ul style="list-style:none;margin-top:12px;color:#999">
+          <li><a href="#">Models</a></li>
+          <li><a href="#">Brand Stories</a></li>
+          <li><a href="#">Fuoriserie</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <strong>Contact</strong>
+        <p style="margin-top:12px;color:#999">Find a dealer or request more information.</p>
+        <div class="socials">
+          <a href="#" aria-label="facebook"><i class="fa fa-facebook-f"></i></a>
+          <a href="#" aria-label="instagram"><i class="fa fa-instagram"></i></a>
+          <a href="#" aria-label="youtube"><i class="fa fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
